@@ -1,0 +1,25 @@
+{
+  "name": "sorteo-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^3.13.0",
+    "vue": "^3.4.0",
+    "vue-router": "^4.4.0",
+    "vuetify": "^3.5.0",
+    "qrcode": "^1.5.3",
+    "@mdi/font": "^7.4.47"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "latest",
+    "sass": "^1.69.0",
+    "vite-plugin-vuetify": "^2.0.0"
+  }
+}

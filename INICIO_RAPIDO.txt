@@ -1,0 +1,237 @@
+┌────────────────────────────────────────────────────────────────┐
+│                   🚀 GUÍA DE INICIO RÁPIDO                      │
+│                      Sorteos QR - Nuxt 3                        │
+└────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+  PASO 1: INSTALAR DEPENDENCIAS
+═══════════════════════════════════════════════════════════════════
+
+cd /Users/omaroblitas/Proyects/sorteo
+npm install
+
+⏱️  Tiempo estimado: 2-3 minutos
+
+═══════════════════════════════════════════════════════════════════
+  PASO 2: EJECUTAR EN DESARROLLO
+═══════════════════════════════════════════════════════════════════
+
+npm run dev
+
+✅ Servidor iniciado en: http://localhost:3000
+
+🌐 Abre tu navegador y visita:
+   http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════
+  📱 EXPLORA LAS VISTAS
+═══════════════════════════════════════════════════════════════════
+
+1️⃣  Inicio
+    URL: http://localhost:3000
+    Descripción: Landing page con hero section, beneficios y CTAs
+
+2️⃣  Registro
+    URL: http://localhost:3000/registro
+    Descripción: Formulario de registro con validaciones
+
+3️⃣  Sorteos
+    URL: http://localhost:3000/sorteos
+    Descripción: Listado de sorteos con filtros y búsqueda
+
+4️⃣  Detalle de Sorteo
+    URL: http://localhost:3000/sorteos/1
+    Descripción: Detalle completo + generación de boleto QR
+
+═══════════════════════════════════════════════════════════════════
+  🧪 PRUEBA LAS FUNCIONALIDADES
+═══════════════════════════════════════════════════════════════════
+
+✓ Navega entre páginas usando el menú superior
+✓ Llena el formulario de registro (prueba las validaciones)
+✓ Busca sorteos en la página de sorteos
+✓ Filtra por categoría (Tecnología, Hogar, Deportes, etc.)
+✓ Entra a un sorteo y genera tu boleto QR
+✓ Descarga o comparte tu boleto
+✓ Cambia el tamaño de la ventana para ver el diseño responsive
+
+═══════════════════════════════════════════════════════════════════
+  📱 PRUEBA EN MÓVIL
+═══════════════════════════════════════════════════════════════════
+
+1. En Chrome/Edge/Firefox:
+   - Abre DevTools (F12)
+   - Click en el icono de dispositivo móvil
+   - Selecciona un dispositivo (iPhone, iPad, etc.)
+
+2. En tu teléfono:
+   - Asegúrate de estar en la misma red WiFi
+   - Encuentra tu IP local:
+     • Mac/Linux: ifconfig | grep "inet "
+     • Windows: ipconfig
+   - Visita: http://TU_IP:3000
+
+═══════════════════════════════════════════════════════════════════
+  🎨 PERSONALIZACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Cambiar Colores del Tema:
+  📁 Archivo: plugins/vuetify.ts
+  🎨 Edita los colores en la sección 'colors'
+
+Modificar Sorteos de Ejemplo:
+  📁 Archivo: pages/sorteos/index.vue
+  📊 Edita el array 'sorteos' en <script setup>
+
+Cambiar Textos:
+  📁 Archivos: Cada vista en /pages
+  ✏️  Edita directamente el contenido en cada .vue
+
+═══════════════════════════════════════════════════════════════════
+  📦 COMPILAR PARA PRODUCCIÓN
+═══════════════════════════════════════════════════════════════════
+
+npm run build
+
+📂 Output en: .output/
+
+Para previsualizar el build:
+npm run preview
+
+═══════════════════════════════════════════════════════════════════
+  🐛 SOLUCIÓN DE PROBLEMAS
+═══════════════════════════════════════════════════════════════════
+
+❌ Error: "Cannot find module..."
+   ✅ Solución: npm install
+
+❌ Error: "Port 3000 is already in use"
+   ✅ Solución: Usa otro puerto
+      PORT=3001 npm run dev
+
+❌ Error: "ENOENT: no such file or directory"
+   ✅ Solución: Asegúrate de estar en la carpeta correcta
+      cd /Users/omaroblitas/Proyects/sorteo
+
+❌ La página no carga o está en blanco
+   ✅ Solución:
+      1. Detén el servidor (Ctrl+C)
+      2. Borra cache: rm -rf .nuxt
+      3. Reinicia: npm run dev
+
+❌ Cambios no se reflejan
+   ✅ Solución:
+      1. Guarda el archivo
+      2. Espera el hot reload
+      3. Si no funciona, reinicia el servidor
+
+═══════════════════════════════════════════════════════════════════
+  📚 ARCHIVOS DE REFERENCIA
+═══════════════════════════════════════════════════════════════════
+
+📄 README.md                → Documentación principal
+📄 RESUMEN_PROYECTO.md      → Resumen ejecutivo completo
+📄 EXPLICACION_VISTAS.md    → Explicación detallada de cada vista
+📄 ESTRUCTURA_VISUAL.txt    → Estructura visual del proyecto
+
+═══════════════════════════════════════════════════════════════════
+  🎯 COMANDOS ÚTILES
+═══════════════════════════════════════════════════════════════════
+
+npm run dev              → Servidor de desarrollo
+npm run build            → Compilar para producción
+npm run preview          → Previsualizar build
+npm run generate         → Generar sitio estático
+
+═══════════════════════════════════════════════════════════════════
+  💡 TIPS DE DESARROLLO
+═══════════════════════════════════════════════════════════════════
+
+1. Hot Module Replacement (HMR):
+   Los cambios se reflejan automáticamente sin refrescar
+
+2. Vuetify DevTools:
+   Abre las DevTools para ver componentes Vuetify
+
+3. Nuxt DevTools:
+   Panel integrado para debugging (se abre automáticamente)
+
+4. Console Logs:
+   Usa console.log() para debug, se ve en la consola del navegador
+
+5. TypeScript:
+   El editor te mostrará errores de tipo en tiempo real
+
+═══════════════════════════════════════════════════════════════════
+  📱 ESTRUCTURA DE NAVEGACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Inicio (/)
+  ↓
+  ├→ Registro (/registro)
+  │    ↓
+  │    └→ Sorteos (/sorteos)
+  │         ↓
+  │         └→ Detalle (/sorteos/:id)
+  │              ↓
+  │              └→ Generar Boleto QR
+  │
+  └→ Sorteos (/sorteos)
+       ↓
+       └→ Detalle (/sorteos/:id)
+
+═══════════════════════════════════════════════════════════════════
+  🎨 COMPONENTES PRINCIPALES
+═══════════════════════════════════════════════════════════════════
+
+Layout:
+  └── layouts/default.vue    → Navbar + Footer
+
+Páginas:
+  ├── pages/index.vue        → Inicio
+  ├── pages/registro.vue     → Registro
+  ├── pages/sorteos/index.vue     → Listado
+  └── pages/sorteos/[id].vue      → Detalle + QR
+
+Utilidades:
+  ├── composables/useSorteos.ts   → Lógica de sorteos
+  ├── utils/helpers.ts            → Funciones helper
+  └── types/index.ts              → Tipos TypeScript
+
+═══════════════════════════════════════════════════════════════════
+  ✨ CARACTERÍSTICAS DESTACADAS
+═══════════════════════════════════════════════════════════════════
+
+✓ Diseño responsive (mobile-first)
+✓ Componentes Vuetify Material Design
+✓ Validación de formularios en tiempo real
+✓ Generación de códigos QR funcionales
+✓ Búsqueda y filtros dinámicos
+✓ Estados de loading y feedback visual
+✓ Routing automático con Nuxt
+✓ TypeScript para seguridad de tipos
+✓ SEO optimizado
+✓ Documentación completa
+
+═══════════════════════════════════════════════════════════════════
+  🚀 ¡LISTO PARA EMPEZAR!
+═══════════════════════════════════════════════════════════════════
+
+1. npm install
+2. npm run dev
+3. Abre http://localhost:3000
+4. ¡Explora y disfruta!
+
+═══════════════════════════════════════════════════════════════════
+  🆘 SOPORTE
+═══════════════════════════════════════════════════════════════════
+
+Documentación de Nuxt 3:    https://nuxt.com
+Documentación de Vuetify:   https://vuetifyjs.com
+Material Design Icons:      https://pictogrammers.com/library/mdi/
+
+═══════════════════════════════════════════════════════════════════
+
+                         ¡Feliz Desarrollo! 🎉
+
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,264 @@
+┌─────────────────────────────────────────────────────────────────┐
+│                    📱 SORTEOS QR - ESTRUCTURA                    │
+│                   Aplicación Web con Nuxt 3                      │
+└─────────────────────────────────────────────────────────────────┘
+
+📦 sorteo/
+│
+├── 📋 Archivos de Configuración
+│   ├── package.json          → Dependencias y scripts
+│   ├── nuxt.config.ts        → Configuración de Nuxt 3
+│   ├── tsconfig.json         → Configuración de TypeScript
+│   └── .gitignore            → Archivos ignorados por Git
+│
+├── 📚 Documentación
+│   ├── README.md             → Guía principal del proyecto
+│   ├── RESUMEN_PROYECTO.md   → Resumen ejecutivo
+│   └── EXPLICACION_VISTAS.md → Documentación detallada
+│
+├── 🎨 Archivos Core
+│   └── app.vue               → Componente raíz de la app
+│
+├── 🔌 Plugins
+│   └── plugins/
+│       └── vuetify.ts        → Configuración de Vuetify + temas
+│
+├── 🏗️ Layouts
+│   └── layouts/
+│       └── default.vue       → Layout con navbar + footer
+│           ├── App Bar (navegación superior)
+│           ├── Navigation Drawer (menú mobile)
+│           ├── Main content (slot para páginas)
+│           └── Footer (3 columnas responsive)
+│
+├── 📄 Páginas (Rutas automáticas)
+│   └── pages/
+│       │
+│       ├── index.vue         → 🏠 Página de Inicio (/)
+│       │   ├── Hero Section
+│       │   ├── ¿Cómo funciona? (3 pasos)
+│       │   ├── Beneficios
+│       │   ├── CTA destacado
+│       │   └── Estadísticas
+│       │
+│       ├── registro.vue      → 📝 Registro (/registro)
+│       │   ├── Formulario completo
+│       │   ├── Validaciones en tiempo real
+│       │   ├── Loading states
+│       │   ├── Mensaje de éxito
+│       │   └── Cards de beneficios
+│       │
+│       └── sorteos/
+│           │
+│           ├── index.vue     → 🎁 Listado (/sorteos)
+│           │   ├── Barra de filtros
+│           │   ├── Estadísticas
+│           │   ├── Grid de sorteos (responsive)
+│           │   ├── Estado vacío
+│           │   └── Load more
+│           │
+│           └── [id].vue      → 🎫 Detalle (/sorteos/:id)
+│               ├── Info del producto
+│               ├── Card de valor
+│               ├── Card de progreso
+│               ├── Generación de boleto
+│               ├── 📱 Código QR (canvas)
+│               ├── Descargar boleto
+│               ├── Compartir boleto
+│               └── Sorteos relacionados
+│
+├── 🧩 Composables (Lógica reutilizable)
+│   └── composables/
+│       └── useSorteos.ts     → Gestión de sorteos
+│           ├── getSorteoById()
+│           ├── getActiveSorteos()
+│           └── getSorteosByCategory()
+│
+├── 📘 Types (TypeScript)
+│   └── types/
+│       └── index.ts          → Interfaces y tipos
+│           ├── Sorteo
+│           ├── Ticket
+│           └── User
+│
+└── 🛠️ Utils (Utilidades)
+    └── utils/
+        └── helpers.ts        → Funciones de ayuda
+            ├── formatDate()
+            ├── formatCurrency()
+            ├── generateTicketNumber()
+            ├── generateUniqueId()
+            ├── daysUntil()
+            ├── isValidEmail()
+            └── isValidPhone()
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        🎯 RUTAS DE LA APP                        │
+└─────────────────────────────────────────────────────────────────┘
+
+/                    → index.vue         (Vista de inicio)
+/registro            → registro.vue      (Formulario de registro)
+/sorteos             → sorteos/index.vue (Listado de sorteos)
+/sorteos/1           → sorteos/[id].vue  (Detalle del sorteo 1)
+/sorteos/2           → sorteos/[id].vue  (Detalle del sorteo 2)
+/sorteos/:id         → sorteos/[id].vue  (Detalle dinámico)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🎨 COMPONENTES VUETIFY                        │
+└─────────────────────────────────────────────────────────────────┘
+
+Layout & Structure:
+  ├── v-app               → Contenedor principal
+  ├── v-app-bar           → Barra de navegación superior
+  ├── v-navigation-drawer → Menú lateral (mobile)
+  ├── v-main              → Contenido principal
+  ├── v-footer            → Pie de página
+  ├── v-container         → Contenedor con max-width
+  ├── v-row               → Fila de grid
+  └── v-col               → Columna de grid (responsive)
+
+Content Components:
+  ├── v-card              → Tarjetas
+  ├── v-img               → Imágenes optimizadas
+  ├── v-btn               → Botones
+  ├── v-icon              → Iconos Material Design
+  ├── v-chip              → Etiquetas pequeñas
+  ├── v-avatar            → Avatares circulares
+  ├── v-divider           → Líneas separadoras
+  └── v-list              → Listas
+
+Form Components:
+  ├── v-form              → Formulario con validación
+  ├── v-text-field        → Campos de texto
+  ├── v-select            → Selectores dropdown
+  └── v-checkbox          → Casillas de verificación
+
+Feedback:
+  ├── v-alert             → Alertas y mensajes
+  ├── v-progress-linear   → Barra de progreso
+  └── v-progress-circular → Spinner circular
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🎨 TEMA Y COLORES                             │
+└─────────────────────────────────────────────────────────────────┘
+
+primary:   #6366F1  ████  Índigo (botones principales, links)
+secondary: #EC4899  ████  Rosa (acentos, CTAs secundarios)
+accent:    #8B5CF6  ████  Púrpura (highlights especiales)
+success:   #10B981  ████  Verde (checks, éxito, confirmaciones)
+warning:   #F59E0B  ████  Ámbar (advertencias, días restantes)
+error:     #EF4444  ████  Rojo (errores, validaciones)
+info:      #3B82F6  ████  Azul (información, tips)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    📱 RESPONSIVE BREAKPOINTS                     │
+└─────────────────────────────────────────────────────────────────┘
+
+Mobile:        0px ────────► 600px    cols="12"  (1 columna)
+Tablet:      600px ────────► 960px    cols="6"   (2 columnas)
+Desktop:     960px ───────► 1280px    cols="4"   (3 columnas)
+Large:      1280px ───────► ∞         cols="3"   (4 columnas)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                  🔧 TECNOLOGÍAS Y DEPENDENCIAS                   │
+└─────────────────────────────────────────────────────────────────┘
+
+Framework:
+  └── Nuxt 3 (v3.13.0)      → Framework Vue.js full-stack
+
+UI Library:
+  └── Vuetify 3 (v3.5.0)    → Componentes Material Design
+
+Language:
+  └── TypeScript             → Tipado estático
+
+QR Generation:
+  └── qrcode (v1.5.3)       → Generación de códigos QR
+
+Icons:
+  └── @mdi/font (v7.4.47)   → Material Design Icons
+
+Build Tool:
+  └── Vite                   → Build rápido y HMR
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      🚀 COMANDOS PRINCIPALES                     │
+└─────────────────────────────────────────────────────────────────┘
+
+npm install          → Instalar dependencias
+npm run dev          → Servidor de desarrollo (localhost:3000)
+npm run build        → Compilar para producción
+npm run preview      → Previsualizar build de producción
+npm run generate     → Generar sitio estático
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    ✅ FUNCIONALIDADES CLAVE                      │
+└─────────────────────────────────────────────────────────────────┘
+
+✓ Diseño moderno y limpio con Vuetify
+✓ Totalmente responsive (mobile-first)
+✓ 4 vistas principales completas
+✓ Navegación con navbar y drawer mobile
+✓ Formulario de registro con validaciones
+✓ Listado de sorteos con filtros y búsqueda
+✓ Generación de boletos con código QR único
+✓ Descarga y compartir boletos
+✓ TypeScript para type safety
+✓ SEO optimizado con meta tags
+✓ Estados de loading y feedback visual
+✓ Documentación completa
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      📊 FLUJO DEL USUARIO                        │
+└─────────────────────────────────────────────────────────────────┘
+
+1. Landing (/)
+   └── Usuario ve presentación del servicio
+       └── Click en "Registrarme" o "Ver Sorteos"
+
+2. Registro (/registro)
+   └── Completa formulario con validación
+       └── Éxito → Redirección a /sorteos
+
+3. Sorteos (/sorteos)
+   └── Navega por sorteos disponibles
+       └── Filtra por categoría o busca
+           └── Click en "Participar"
+
+4. Detalle (/sorteos/:id)
+   └── Ve información completa del sorteo
+       └── Acepta reglas
+           └── Genera boleto con QR
+               └── Descarga o comparte boleto
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🎯 PRÓXIMOS PASOS (Opcional)                  │
+└─────────────────────────────────────────────────────────────────┘
+
+Backend:
+  ├── API REST con Node.js/Express o Nuxt Server
+  ├── Base de datos (MongoDB, PostgreSQL, Supabase)
+  └── Sistema de autenticación (JWT, OAuth)
+
+Features:
+  ├── Panel de administración
+  ├── Sistema de pagos (Stripe, PayPal)
+  ├── Envío de emails (Resend, SendGrid)
+  ├── Notificaciones push
+  ├── Verificación de boletos QR
+  ├── Historial de participaciones
+  └── Sistema de sorteos automatizado
+
+DevOps:
+  ├── Deploy en Vercel/Netlify
+  ├── CI/CD con GitHub Actions
+  └── Analytics (Google Analytics, Plausible)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                       ✨ PROYECTO LISTO                          │
+│                                                                  │
+│  El proyecto está completamente funcional y listo para usar.    │
+│  Ejecuta 'npm install' y luego 'npm run dev' para comenzar.     │
+│                                                                  │
+│                     ¡Feliz desarrollo! 🚀                        │
+└─────────────────────────────────────────────────────────────────┘
